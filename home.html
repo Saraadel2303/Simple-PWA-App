@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Manager</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="A simple employee management application">
+    <meta name="theme-color" content="#800080">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Mobile Support -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="EmpManager">
+    
+    <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      background-color: rgb(231, 207, 231);
+    }
+    form{
+        width: 550px;
+        height: 650px;
+        margin: auto;
+        background-color: plum;
+        border: 3px solid purple;
+        padding-left: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      color: purple;
+    }
+    input {
+      padding: 5px;
+      width: 250px;
+    }
+    #Add, select {
+      margin-top: 10px;
+       color: purple;
+       font-weight: bold;
+    }
+    .employee-item {
+      margin: 5px 0;
+    }
+    button{
+      border: 1px solid purple;
+      padding: 4px;
+      border-radius: 8px;
+      color: purple;
+    }
+    span{
+      color: darkred;
+      font-size: 13px;
+    }
+    table{
+      border: 2px solid purple;
+      text-align: center;
+      margin-top: 25px;
+      width: 90%;
+     
+    }
+    th{
+      background-color: purple;
+      color: white;
+    }
+    tr{
+      color: purple;
+    }
+  </style>
+
+</head>
+<body>
+  <form >
+    <label>Name:</label>
+    <input id="name" type="text">
+    <span id="nameError"></span>
+
+    <label>Age:</label>
+    <input id="age" type="text">
+    <span id="ageError"></span>
+
+    <label>Salary:</label>
+    <input id="salary" type="text">
+    <span id="salaryError"></span>
+    <br>
+
+    <select id="departmentSelect">
+    <option value="Os">Os</option>
+    <option value="Frontend">Frontend</option>
+    <option value="Backend">Backend</option>
+    <option value="Sd">Sd</option>
+  </select>
+  <span id="deptError"></span>
+
+    <br>
+    <button type="submit" id="Add">Add Employee</button>
+
+     <br>
+
+  <label>Sort</label>
+  <select id="sortSelect">
+    <option value="">Sorting</option>
+    <option value="name">Name</option>
+    <option value="department">Department</option>
+  </select>
+
+  <label>Filter</label>
+  <select id="filterSelect">
+    <option value="">All</option>
+    <option value="gt50">Greater than 50</option>
+    <option value="le50">50 or less</option>
+  </select>
+
+
+
+<table id="employeeTable">
+  <thead>
+    <tr style="background-color: purple; color: white;">
+      <th>Name</th>
+      <th>Department</th>
+      <th>Age</th>
+      <th>Salary</th>
+      <th>Remove</th>
+    </tr>
+  </thead>
+  <tbody id="employeeBody"></tbody>
+</table>
+
+  </form>
+
+    <script src="task2.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/service-worker.js')
+            .then((registration) => {
+              console.log('Service Worker registered successfully:', registration.scope);
+            })
+            .catch((error) => {
+              console.log('Service Worker registration failed:', error);
+            });
+        });
+      }
+    </script>
+</body>
+</html>
